@@ -6,7 +6,7 @@ export class Room {
   private readonly players = new Map<string, Player>();
 
   constructor(
-    private readonly bounds: Bounds,
+    readonly bounds: Bounds,
     private readonly spawn: Position,
   ) {}
 

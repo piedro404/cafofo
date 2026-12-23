@@ -28,6 +28,7 @@ export const helloHandler: Handler<HelloMessage> = (ctx, message) => {
     type: 'welcome',
     selfId: player.id,
     players: ctx.room.list().map(toPlayerState),
+    world: { width: ctx.room.bounds.width, height: ctx.room.bounds.height },
   });
 
   ctx.transport.broadcast(
