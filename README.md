@@ -25,12 +25,13 @@ Cafofo is a virtual office where your team walks around a pixel art map, finds e
 
 This repository is the **server**: it keeps the state of the office and talks to every browser in real time over WebSocket. The browser client lives in [cafofo-web](https://github.com/piedro404/cafofo-web).
 
-> **Status: early development.** Phase 1 is done: players join with a name, walk on a grid and see each other in real time. Maps, walls, rooms, video and the admin editor come next.
+> **Status: early development.** Phase 1 is done: players join with a name, walk on a grid and see each other in real time. Phase 2 is in progress: the server loads the office from a map file and walls block the way, but the client does not draw them yet. Rooms, video and the admin editor come next.
 
 ## Features (so far)
 
 - Real-time multiplayer over WebSocket
 - Grid movement decided by the server (clients only send intents)
+- Office map loaded from a plain text file, with walls and a spawn point
 - Turn in place with a tap, walk by holding a key
 - Every incoming message validated with [zod](https://zod.dev): bad input gets an error, never a crash
 - Protocol versioning, so outdated clients get a clear "please refresh"
@@ -70,6 +71,28 @@ Then start [cafofo-web](https://github.com/piedro404/cafofo-web) and open it in 
 
 The server refuses to start if any of them is invalid, and tells you which one.
 
+### Maps
+
+The office is a plain text file, one character per tile:
+
+| Character | Tile                                   |
+| --------- | -------------------------------------- |
+| `#`       | Wall                                   |
+| `.`       | Floor                                  |
+| `S`       | Spawn point, where players enter (one) |
+
+```
+#######
+#.....#
+#..S..#
+#.....#
+#######
+```
+
+Every row must have the same width, and the map needs exactly one `S`. If something is wrong, the server refuses to start and tells you the row and column.
+
+Edit [`maps/default.map`](maps/default.map), or create another file and point `MAP_FILE` to it. The map is read once, at startup, so restart the server after changing it.
+
 ### Scripts
 
 | Command              | What it does                           |
@@ -97,14 +120,18 @@ docker compose up --build
 
 Then open `http://localhost:8080` in two browser tabs.
 
+The images hold a copy of the code and the map, so changes only show up after running `docker compose up --build` again. To see changes as you code, use `npm run dev` in both repositories instead.
+
 ## Project structure
 
 ```
+maps/                   # office maps, one text file each
 src/
 ├── index.ts            # wires everything together and starts the server
-├── config/             # validated environment, logger, world size
+├── config/             # validated environment, logger
 ├── protocol/           # the message contract, shared as-is with cafofo-web
 ├── modules/
+│   ├── map/            # map file loading, parsing and walkable tiles
 │   └── player/         # player entity, grid movement, public representation
 └── realtime/
     ├── gateway.ts      # WebSocket connection lifecycle
@@ -118,7 +145,7 @@ The `protocol/` folder is the contract between server and client. It imports not
 
 ## Contributing
 
-Contributions are very welcome, from code to pixel art. A contributing guide is on its way. Until then, feel free to open an issue to talk about an idea or a bug.
+Contributions are very welcome, from code to pixel art. Read the [contributing guide](CONTRIBUTING.md) to get started, or open an issue to talk about an idea or a bug.
 
 Before opening a pull request, make sure these pass:
 
