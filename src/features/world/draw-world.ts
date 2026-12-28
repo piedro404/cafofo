@@ -6,6 +6,7 @@ const COLORS = {
   floor: '#fafdff',
   grid: 'rgba(38, 43, 68, 0.08)',
   outline: '#262b44',
+  wall: '#262b44',
   self: '#9e2835',
   other: '#feae34',
 };
@@ -45,6 +46,14 @@ export function drawWorld(
     ctx.lineTo(width, y * TILE_SIZE + 0.5);
     ctx.stroke();
   }
+
+  ctx.fillStyle = COLORS.wall;
+  world.tiles.forEach((tile, index) => {
+    if (tile !== 'wall') return;
+    const x = index % world.width;
+    const y = Math.floor(index / world.width);
+    ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+  });
 
   const ordered = [...players].sort((a, b) => Number(a.id === selfId) - Number(b.id === selfId));
 
