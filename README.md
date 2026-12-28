@@ -1,5 +1,3 @@
-![CI](https://github.com/piedro404/cafofo-server/actions/workflows/ci.yml/badge.svg)
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cafofo-logo-dark.png">
@@ -7,4 +5,113 @@
   </picture>
 </p>
 
-<p align="center">Escritório virtual em pixel art, open source e self-hosted.</p>
+<p align="center">
+  An open source, self-hosted virtual office in pixel art.<br>
+  <em>"Cafofo" is Brazilian slang for your own cozy place.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/piedro404/cafofo-server/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/piedro404/cafofo-server/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-262b44"></a>
+</p>
+
+<p align="center">
+  <img alt="Two browser tabs showing players walking on a grid in real time" src="docs/media/cafofo-phase-1.gif" width="720">
+</p>
+
+## About
+
+Cafofo is a virtual office where your team walks around a pixel art map, finds each other and talks. Think of tools like Gather, but free, open source and running on your own server.
+
+This repository is the **server**: it keeps the state of the office and talks to every browser in real time over WebSocket. The browser client lives in [cafofo-web](https://github.com/piedro404/cafofo-web).
+
+> **Status: early development.** Phase 1 is done: players join with a name, walk on a grid and see each other in real time. Maps, walls, rooms, video and the admin editor come next.
+
+## Features (so far)
+
+- Real-time multiplayer over WebSocket
+- Grid movement decided by the server (clients only send intents)
+- Turn in place with a tap, walk by holding a key
+- Every incoming message validated with [zod](https://zod.dev): bad input gets an error, never a crash
+- Protocol versioning, so outdated clients get a clear "please refresh"
+
+## Getting started
+
+### Requirements
+
+- [Node.js](https://nodejs.org) 22.9 or newer
+
+### Run it
+
+```bash
+git clone https://github.com/piedro404/cafofo-server.git
+cd cafofo-server
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The server starts on `http://localhost:3000`. Check it with:
+
+```bash
+curl http://localhost:3000/health
+```
+
+Then start [cafofo-web](https://github.com/piedro404/cafofo-web) and open it in two browser tabs.
+
+### Environment variables
+
+| Variable    | Default       | Description                                          |
+| ----------- | ------------- | ---------------------------------------------------- |
+| `NODE_ENV`  | `development` | `development`, `production` or `test`                |
+| `PORT`      | `3000`        | HTTP and WebSocket port                              |
+| `LOG_LEVEL` | `info`        | `fatal`, `error`, `warn`, `info`, `debug` or `trace` |
+
+The server refuses to start if any of them is invalid, and tells you which one.
+
+### Scripts
+
+| Command              | What it does                           |
+| -------------------- | -------------------------------------- |
+| `npm run dev`        | Start in watch mode with readable logs |
+| `npm run build`      | Build for production into `dist/`      |
+| `npm start`          | Run the production build               |
+| `npm test`           | Run the tests once                     |
+| `npm run test:watch` | Run the tests on every change          |
+| `npm run typecheck`  | Check types without building           |
+| `npm run format`     | Format every file with Prettier        |
+
+## Project structure
+
+```
+src/
+├── index.ts            # wires everything together and starts the server
+├── config/             # validated environment, logger, world size
+├── protocol/           # the message contract, shared as-is with cafofo-web
+├── modules/
+│   └── player/         # player entity, grid movement, public representation
+└── realtime/
+    ├── gateway.ts      # WebSocket connection lifecycle
+    ├── parse.ts        # raw bytes → validated message (never throws)
+    ├── room.ts         # who is in the office and where
+    ├── transport.ts    # send and broadcast
+    └── handlers/       # one handler per message type
+```
+
+The `protocol/` folder is the contract between server and client. It imports nothing from outside itself, so it can be copied to `cafofo-web` unchanged. When the message format changes, bump `PROTOCOL_VERSION`.
+
+## Contributing
+
+Contributions are very welcome, from code to pixel art. A contributing guide is on its way. Until then, feel free to open an issue to talk about an idea or a bug.
+
+Before opening a pull request, make sure these pass:
+
+```bash
+npm run format:check && npm run typecheck && npm test
+```
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+The Cafofo name and logo are not covered by the license: forks are welcome, but please use a different name and logo for them.
