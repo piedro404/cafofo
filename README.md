@@ -25,7 +25,7 @@ Cafofo is a virtual office where your team walks around a pixel art map, finds e
 
 This repository is the **web client**: the screen you see in the browser. It needs [cafofo-server](https://github.com/piedro404/cafofo-server) running to work.
 
-> **Status: early development.** Phase 1 is done: join with a name, walk on a grid and see everyone else in real time. Maps, walls, rooms, video and the admin editor come next.
+> **Status: early development.** Phase 1 is done: join with a name, walk on a grid and see everyone else in real time. Phase 2 is in progress: the server already has a map with walls, but this client does not draw them yet, so you may bump into walls you can't see. Rooms, video and the admin editor come next.
 
 ## Getting started
 
@@ -46,6 +46,8 @@ npm run dev
 Open `http://localhost:5173` in two browser tabs, join with different names and walk around.
 
 In development, Vite forwards `/ws` to the server on port 3000, so the client always connects to the same address it was opened from.
+
+To run the server and the client together with Docker, see [Run with Docker](https://github.com/piedro404/cafofo-server#run-with-docker) in cafofo-server.
 
 ### Controls
 
@@ -89,7 +91,7 @@ src/
 
 ## Contributing
 
-Contributions are very welcome, from code to pixel art. A contributing guide is on its way. Until then, feel free to open an issue to talk about an idea or a bug.
+Contributions are very welcome, from code to pixel art. Read the [contributing guide](CONTRIBUTING.md) to get started, or open an issue to talk about an idea or a bug.
 
 Before opening a pull request, make sure these pass:
 
