@@ -34,10 +34,12 @@ describe('parseMapGrid', () => {
 
   it('rejects invalid maps with a clear message', () => {
     expect(() => parseMapGrid('')).toThrow('empty');
-    expect(() => parseMapGrid('##S\n#')).toThrow('Row 2');
-    expect(() => parseMapGrid('#S?')).toThrow('"?"');
+    expect(() => parseMapGrid('##S\n#')).toThrow('Row 2 has 1 tiles, expected 3');
+    expect(() => parseMapGrid('#S?')).toThrow('"?" at row 1, column 3');
     expect(() => parseMapGrid('#..')).toThrow('no spawn');
-    expect(() => parseMapGrid('SS')).toThrow('more than one');
+    expect(() => parseMapGrid('SS')).toThrow(
+      'more than one spawn point: second at row 1, column 2',
+    );
   });
 
   it('accepts Windows line endings', () => {
