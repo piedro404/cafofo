@@ -10,6 +10,7 @@ const connectedState = (): GameState => ({
   selfId: 'a',
   players: { a: { ...ana }, b: { ...bia } },
   error: null,
+  world: { width: 10, height: 8 },
 });
 
 describe('applyServerMessage', () => {
@@ -22,7 +23,12 @@ describe('applyServerMessage', () => {
     };
 
     expect(
-      applyServerMessage(state, { type: 'welcome', selfId: 'a', players: [ana, bia] }),
+      applyServerMessage(state, {
+        type: 'welcome',
+        selfId: 'a',
+        players: [ana, bia],
+        world: { width: 10, height: 8 },
+      }),
     ).toEqual(connectedState());
   });
 
@@ -75,7 +81,7 @@ describe('applyServerMessage', () => {
 
   it('does not mutate the original state', () => {
     const messages: ServerMessage[] = [
-      { type: 'welcome', selfId: 'b', players: [bia] },
+      { type: 'welcome', selfId: 'b', players: [bia], world: { width: 10, height: 8 } },
       { type: 'join', player: { ...ana, id: 'c' } },
       { type: 'move', id: 'a', x: 9, y: 9, facing: 'up' },
       { type: 'turn', id: 'a', facing: 'up' },
