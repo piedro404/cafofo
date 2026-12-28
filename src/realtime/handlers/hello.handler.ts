@@ -2,6 +2,7 @@ import { toPlayerState } from '@/modules/player/player.resource';
 import { PROTOCOL_VERSION, type HelloMessage } from '@/protocol';
 import type { Handler } from './types';
 import { randomUUID } from 'node:crypto';
+import { toWorldInfo } from '@/modules/map/map.resource';
 
 export const helloHandler: Handler<HelloMessage> = (ctx, message) => {
   if (ctx.session.playerId) {
@@ -28,7 +29,7 @@ export const helloHandler: Handler<HelloMessage> = (ctx, message) => {
     type: 'welcome',
     selfId: player.id,
     players: ctx.room.list().map(toPlayerState),
-    world: { width: ctx.room.map.width, height: ctx.room.map.height },
+    world: toWorldInfo(ctx.room.map),
   });
 
   ctx.transport.broadcast(

@@ -1,4 +1,4 @@
-export type Tile = 'floor' | 'wall';
+import type { Tile } from '@/protocol';
 
 export type GameMap = {
   width: number;
@@ -26,3 +26,5 @@ export function isWalkable(map: GameMap, x: number, y: number): boolean {
 
   return tile === 'floor';
 }
+
+export type { Tile };
