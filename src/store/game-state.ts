@@ -15,7 +15,7 @@ export const initialGameState: GameState = {
   selfId: null,
   players: {},
   error: null,
-  world: null,  
+  world: null,
 };
 
 export function applyServerMessage(state: GameState, message: ServerMessage): GameState {

@@ -14,7 +14,9 @@ describe('MovementController', () => {
     c.press('right', 0);
     expect(c.tick(HOLD_DELAY_MS - 1)).toEqual([]);
     expect(c.tick(HOLD_DELAY_MS)).toEqual([{ type: 'move', direction: 'right' }]);
-    expect(c.tick(HOLD_DELAY_MS + STEP_INTERVAL_MS)).toEqual([{ type: 'move', direction: 'right' }]);
+    expect(c.tick(HOLD_DELAY_MS + STEP_INTERVAL_MS)).toEqual([
+      { type: 'move', direction: 'right' },
+    ]);
   });
 
   it('pressing the facing direction walks at once', () => {
