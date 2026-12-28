@@ -1,3 +1,5 @@
+![CI](https://github.com/piedro404/cafofo-web/actions/workflows/ci.yml/badge.svg)
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="src/assets/brand/cafofo-logo-dark.png">
