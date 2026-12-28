@@ -61,11 +61,12 @@ Then start [cafofo-web](https://github.com/piedro404/cafofo-web) and open it in 
 
 ### Environment variables
 
-| Variable    | Default       | Description                                          |
-| ----------- | ------------- | ---------------------------------------------------- |
-| `NODE_ENV`  | `development` | `development`, `production` or `test`                |
-| `PORT`      | `3000`        | HTTP and WebSocket port                              |
-| `LOG_LEVEL` | `info`        | `fatal`, `error`, `warn`, `info`, `debug` or `trace` |
+| Variable    | Default            | Description                                          |
+| ----------- | ------------------ | ---------------------------------------------------- |
+| `NODE_ENV`  | `development`      | `development`, `production` or `test`                |
+| `PORT`      | `3000`             | HTTP and WebSocket port                              |
+| `LOG_LEVEL` | `info`             | `fatal`, `error`, `warn`, `info`, `debug` or `trace` |
+| `MAP_FILE`  | `maps/default.map` | Map file to load, relative to where the server runs  |
 
 The server refuses to start if any of them is invalid, and tells you which one.
 
