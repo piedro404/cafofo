@@ -120,7 +120,23 @@ docker compose up --build
 
 Then open `http://localhost:8080` in two browser tabs.
 
-The images hold a copy of the code and the map, so changes only show up after running `docker compose up --build` again. To see changes as you code, use `npm run dev` in both repositories instead.
+The images hold a copy of the code and the map, so changes only show up after running `docker compose up --build` again. To see changes as you code, use the development setup below.
+
+### Development with Docker
+
+With both repositories side by side, run this inside `cafofo-server`:
+
+```bash
+docker compose -f compose.dev.yaml up
+```
+
+Then open `http://localhost:5173`. It runs `npm run dev` for the server and the client on your own files, so code changes show up without rebuilding. It uses ports 3000 and 5173, so stop any `npm run dev` running outside Docker first.
+
+Dependencies are reinstalled every time the containers start, so startup takes a little longer. After changing a map or adding a package, restart them:
+
+```bash
+docker compose -f compose.dev.yaml restart
+```
 
 ## Project structure
 
