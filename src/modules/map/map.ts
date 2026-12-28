@@ -20,6 +20,9 @@ export function tileAt(map: GameMap, x: number, y: number): Tile | undefined {
 
 export function isWalkable(map: GameMap, x: number, y: number): boolean {
   const tile = tileAt(map, x, y);
+  if (!tile) {
+    return false;
+  }
 
   return tile === 'floor';
 }
