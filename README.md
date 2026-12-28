@@ -81,6 +81,21 @@ The server refuses to start if any of them is invalid, and tells you which one.
 | `npm run typecheck`  | Check types without building           |
 | `npm run format`     | Format every file with Prettier        |
 
+## Run with Docker
+
+Runs the whole app, server and client, the same way it runs in production. You only need [Docker](https://docs.docker.com/get-docker/) with Compose.
+
+Clone both repositories side by side, because the client is built from `../cafofo-web`:
+
+```bash
+git clone https://github.com/piedro404/cafofo-server.git
+git clone https://github.com/piedro404/cafofo-web.git
+cd cafofo-server
+docker compose up --build
+```
+
+Then open `http://localhost:8080` in two browser tabs.
+
 ## Project structure
 
 ```
