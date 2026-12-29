@@ -5,6 +5,6 @@ export function toWorldInfo(map: GameMap): WorldInfo {
   return {
     width: map.width,
     height: map.height,
-    tiles: map.tiles,
+    tiles: [...map.tiles],
   };
 }
