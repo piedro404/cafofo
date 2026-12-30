@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { WorldInfo } from '@/protocol';
+import type { WorldInfo } from '@cafofo/protocol';
 import { zoneAt } from './zone-at';
 
 const world: WorldInfo = {

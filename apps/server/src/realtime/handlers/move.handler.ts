@@ -1,4 +1,4 @@
-import type { MoveMessage } from '@/protocol';
+import type { MoveMessage } from '@cafofo/protocol';
 import type { Handler } from './types';
 
 export const moveHandler: Handler<MoveMessage> = (ctx, message) => {

@@ -1,7 +1,7 @@
 import { isWalkable, type GameMap } from '@/modules/map/map';
 import type { Player } from '@/modules/player/player';
 import { nextPosition } from '@/modules/player/player.movement';
-import type { Direction } from '@/protocol';
+import type { Direction } from '@cafofo/protocol';
 
 export class Room {
   private readonly players = new Map<string, Player>();

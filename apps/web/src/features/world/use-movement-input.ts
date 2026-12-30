@@ -1,4 +1,4 @@
-import type { Direction } from '@/protocol';
+import type { Direction } from '@cafofo/protocol';
 import { useGameStore } from '@/store/game-store';
 import { useEffect } from 'react';
 import { MovementController } from './movement-controller';

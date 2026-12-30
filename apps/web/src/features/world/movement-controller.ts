@@ -1,4 +1,4 @@
-import type { Direction } from '@/protocol';
+import type { Direction } from '@cafofo/protocol';
 
 export const HOLD_DELAY_MS = 120;
 export const STEP_INTERVAL_MS = 150;

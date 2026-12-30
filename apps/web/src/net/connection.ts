@@ -1,4 +1,4 @@
-import type { ClientMessage, ServerMessage } from '@/protocol';
+import type { ClientMessage, ServerMessage } from '@cafofo/protocol';
 
 type Handlers = {
   onOpen: () => void;

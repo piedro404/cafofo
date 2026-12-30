@@ -1,4 +1,4 @@
-import type { PlayerState, ServerMessage, WorldInfo } from '@/protocol';
+import type { PlayerState, ServerMessage, WorldInfo } from '@cafofo/protocol';
 
 export type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'disconnected';
 

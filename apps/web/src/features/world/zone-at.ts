@@ -1,4 +1,4 @@
-import type { WorldInfo, ZoneInfo } from '@/protocol';
+import type { WorldInfo, ZoneInfo } from '@cafofo/protocol';
 
 // Which zone covers the tile (x, y), if any. Zones never overlap, so there is at most one.
 export function zoneAt(world: WorldInfo, x: number, y: number): ZoneInfo | undefined {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROTOCOL_VERSION } from '@/protocol';
+import { PROTOCOL_VERSION } from '@cafofo/protocol';
 import { parseClientMessage } from './parse';
 
 describe('parseClientMessage', () => {

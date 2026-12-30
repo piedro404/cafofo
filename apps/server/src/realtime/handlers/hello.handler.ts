@@ -1,5 +1,5 @@
 import { toPlayerState } from '@/modules/player/player.resource';
-import { PROTOCOL_VERSION, type HelloMessage } from '@/protocol';
+import { PROTOCOL_VERSION, type HelloMessage } from '@cafofo/protocol';
 import type { Handler } from './types';
 import { randomUUID } from 'node:crypto';
 import { toWorldInfo } from '@/modules/map/map.resource';

@@ -1,4 +1,4 @@
-import type { Tile, ZoneKind } from '@/protocol';
+import type { Tile, ZoneKind } from '@cafofo/protocol';
 
 export type { ZoneKind };
 

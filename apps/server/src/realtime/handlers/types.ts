@@ -1,5 +1,5 @@
 import type { WebSocket } from 'ws';
-import type { ClientMessage } from '@/protocol';
+import type { ClientMessage } from '@cafofo/protocol';
 import type { Room } from '@/realtime/room';
 import type { Transport } from '@/realtime/transport';
 

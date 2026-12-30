@@ -1,4 +1,4 @@
-import type { Direction, PlayerState, WorldInfo, ZoneKind } from '@/protocol';
+import type { Direction, PlayerState, WorldInfo, ZoneKind } from '@cafofo/protocol';
 
 export const TILE_SIZE = 20;
 

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { connection } from '@/net/connection';
-import { PROTOCOL_VERSION } from '@/protocol';
+import { PROTOCOL_VERSION } from '@cafofo/protocol';
 import { applyServerMessage, initialGameState, type GameState } from './game-state';
 
 type GameActions = {

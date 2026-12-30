@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PlayerState, ServerMessage } from '@/protocol';
+import type { PlayerState, ServerMessage } from '@cafofo/protocol';
 import { applyServerMessage, initialGameState, type GameState } from './game-state';
 
 const ana: PlayerState = { id: 'a', name: 'Ana', x: 1, y: 2, facing: 'down' };

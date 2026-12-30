@@ -1,4 +1,4 @@
-import type { Direction } from '@/protocol';
+import type { Direction } from '@cafofo/protocol';
 
 export type Player = {
   id: string;

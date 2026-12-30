@@ -1,5 +1,5 @@
 import type { WebSocket } from 'ws';
-import type { ServerMessage } from '@/protocol';
+import type { ServerMessage } from '@cafofo/protocol';
 
 export class Transport {
   private readonly sockets = new Map<string, WebSocket>();

@@ -1,4 +1,4 @@
-import type { WorldInfo } from '@/protocol';
+import type { WorldInfo } from '@cafofo/protocol';
 import type { GameMap } from './map';
 
 export function toWorldInfo(map: GameMap): WorldInfo {

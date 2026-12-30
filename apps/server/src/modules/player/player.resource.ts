@@ -1,4 +1,4 @@
-import type { PlayerState } from '@/protocol';
+import type { PlayerState } from '@cafofo/protocol';
 import type { Player } from './player';
 
 export function toPlayerState(player: Player): PlayerState {

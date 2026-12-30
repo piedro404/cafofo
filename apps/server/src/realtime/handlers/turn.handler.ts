@@ -1,4 +1,4 @@
-import type { TurnMessage } from '@/protocol';
+import type { TurnMessage } from '@cafofo/protocol';
 import type { Handler } from './types';
 
 export const turnHandler: Handler<TurnMessage> = (ctx, message) => {

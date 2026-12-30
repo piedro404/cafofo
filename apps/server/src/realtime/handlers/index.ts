@@ -1,4 +1,4 @@
-import type { ClientMessage } from '@/protocol';
+import type { ClientMessage } from '@cafofo/protocol';
 import { helloHandler } from './hello.handler';
 import { moveHandler } from './move.handler';
 import { turnHandler } from './turn.handler';
