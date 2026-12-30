@@ -1,4 +1,7 @@
+import { z } from 'zod';
 import type { GameMap, Tile } from './map';
+import { MapFileSchema } from './map.schema';
+import { rectsOverlap } from './zone.rules';
 
 export function parseMapGrid(text: string): GameMap {
   const lines = text
@@ -51,5 +54,35 @@ export function parseMapGrid(text: string): GameMap {
     throw new Error('Map grid has no spawn point');
   }
 
-  return { width, height, tiles, spawn };
+  return { width, height, tiles, spawn, zones: [] };
+}
+
+export function parseMapFile(data: unknown): GameMap {
+  const result = MapFileSchema.safeParse(data);
+
+  if (!result.success) {
+    throw new Error(`Invalid map file:\n${z.prettifyError(result.error)}`);
+  }
+
+  const { tiles, zones } = result.data;
+  const map = parseMapGrid(tiles.join('\n'));
+
+  for (const zone of zones) {
+    if (map.zones.some((other) => other.id === zone.id)) {
+      throw new Error(`Zone id "${zone.id}" is used more than once`);
+    }
+
+    if (zone.x + zone.width > map.width || zone.y + zone.height > map.height) {
+      throw new Error(`Zone "${zone.id}" is outside the map`);
+    }
+
+    const overlapping = map.zones.find((other) => rectsOverlap(other, zone));
+    if (overlapping) {
+      throw new Error(`Zones "${overlapping.id}" and "${zone.id}" overlap`);
+    }
+
+    map.zones.push(zone);
+  }
+
+  return map;
 }

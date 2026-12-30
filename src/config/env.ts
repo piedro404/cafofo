@@ -4,7 +4,7 @@ const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
-  MAP_FILE: z.string().min(1).default('maps/default.map'),
+  MAP_FILE: z.string().min(1).default('maps/default.json'),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

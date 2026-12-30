@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import type { GameMap } from './map';
-import { parseMapGrid } from './map.parser';
+import { parseMapFile } from './map.parser';
 
 export function loadMap(path: string): GameMap {
   try {
-    return parseMapGrid(readFileSync(path, 'utf-8'));
+    return parseMapFile(JSON.parse(readFileSync(path, 'utf-8')));
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
 

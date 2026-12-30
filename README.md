@@ -62,18 +62,18 @@ Then start [cafofo-web](https://github.com/piedro404/cafofo-web) and open it in 
 
 ### Environment variables
 
-| Variable    | Default            | Description                                          |
-| ----------- | ------------------ | ---------------------------------------------------- |
-| `NODE_ENV`  | `development`      | `development`, `production` or `test`                |
-| `PORT`      | `3000`             | HTTP and WebSocket port                              |
-| `LOG_LEVEL` | `info`             | `fatal`, `error`, `warn`, `info`, `debug` or `trace` |
-| `MAP_FILE`  | `maps/default.map` | Map file to load, relative to where the server runs  |
+| Variable    | Default             | Description                                          |
+| ----------- | ------------------- | ---------------------------------------------------- |
+| `NODE_ENV`  | `development`       | `development`, `production` or `test`                |
+| `PORT`      | `3000`              | HTTP and WebSocket port                              |
+| `LOG_LEVEL` | `info`              | `fatal`, `error`, `warn`, `info`, `debug` or `trace` |
+| `MAP_FILE`  | `maps/default.json` | Map file to load, relative to where the server runs  |
 
 The server refuses to start if any of them is invalid, and tells you which one.
 
 ### Maps
 
-The office is a plain text file, one character per tile:
+The office is a JSON file with `tiles` and, optionally, `zones`. `tiles` is a list of rows, one character per tile:
 
 | Character | Tile                                   |
 | --------- | -------------------------------------- |
@@ -81,17 +81,26 @@ The office is a plain text file, one character per tile:
 | `.`       | Floor                                  |
 | `S`       | Spawn point, where players enter (one) |
 
-```
-#######
-#.....#
-#..S..#
-#.....#
-#######
+```json
+{
+  "tiles": ["#######", "#.....#", "#..S..#", "#.....#", "#######"],
+  "zones": [
+    {
+      "id": "office-1",
+      "name": "Office 1",
+      "kind": "office",
+      "x": 1,
+      "y": 1,
+      "width": 2,
+      "height": 3
+    }
+  ]
+}
 ```
 
-Every row must have the same width, and the map needs exactly one `S`. If something is wrong, the server refuses to start and tells you the row and column.
+Every row must have the same width, and the map needs exactly one `S`. Zones are rectangles measured in tiles, with `kind` set to `office`, `room` or `desk`. Their ids must be unique, and they must fit inside the map without overlapping. If something is wrong, the server refuses to start and tells you what to fix.
 
-Edit [`maps/default.map`](maps/default.map), or create another file and point `MAP_FILE` to it. The map is read once, at startup, so restart the server after changing it.
+Edit [`maps/default.json`](maps/default.json), or create another file and point `MAP_FILE` to it. The map is read once, at startup, so restart the server after changing it.
 
 ### Scripts
 
