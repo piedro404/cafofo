@@ -7,11 +7,11 @@ services:
     image: node:24-alpine
     init: true
     working_dir: /app
-    command: sh -c "npm ci --ignore-scripts && npm run dev"
+    command: sh -c "npm ci --ignore-scripts && npm run dev -w @cafofo/server"
     volumes:
       - .:/app
       # Keeps the container's packages apart from the ones on your machine.
-      - server_node_modules:/app/node_modules
+      - node_modules:/app/node_modules
     ports:
       - '127.0.0.1:3000:3000'
       - '127.0.0.1:5173:5173' # web, which shares this network
@@ -26,17 +26,17 @@ services:
     image: node:24-alpine
     init: true
     working_dir: /app
-    command: sh -c "npm ci --ignore-scripts && npm run dev -- --host"
+    # Packages are installed by the server container, which starts first.
+    command: npm run dev -w @cafofo/web -- --host
     # Vite forwards /ws to localhost:3000, so both must share the same localhost.
     network_mode: service:server
     volumes:
-      - ../cafofo-web:/app
-      - web_node_modules:/app/node_modules
+      - .:/app
+      - node_modules:/app/node_modules
     depends_on:
       server:
         condition: service_healthy
         restart: true
 
 volumes:
-  server_node_modules:
-  web_node_modules:
+  node_modules:
