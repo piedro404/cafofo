@@ -1,4 +1,4 @@
-import type { Direction, PlayerState, WorldInfo } from '@/protocol';
+import type { Direction, PlayerState, WorldInfo, ZoneKind } from '@/protocol';
 
 export const TILE_SIZE = 20;
 
@@ -9,6 +9,12 @@ const COLORS = {
   wall: '#262b44',
   self: '#9e2835',
   other: '#feae34',
+};
+
+const ZONE_COLORS: Record<ZoneKind, string> = {
+  office: 'rgba(158, 40, 53, 0.10)',
+  room: 'rgba(254, 174, 52, 0.22)',
+  desk: 'rgba(38, 43, 68, 0.10)',
 };
 
 const EYE_OFFSET: Record<Direction, { x: number; y: number }> = {
@@ -54,6 +60,20 @@ export function drawWorld(
     const y = Math.floor(index / world.width);
     ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
   });
+
+  for (const zone of world.zones) {
+    ctx.fillStyle = ZONE_COLORS[zone.kind];
+    ctx.fillRect(
+      zone.x * TILE_SIZE,
+      zone.y * TILE_SIZE,
+      zone.width * TILE_SIZE,
+      zone.height * TILE_SIZE,
+    );
+    ctx.fillStyle = COLORS.outline;
+    ctx.font = '6px "Press Start 2P"';
+    ctx.textAlign = 'left';
+    ctx.fillText(zone.name, zone.x * TILE_SIZE + 3, zone.y * TILE_SIZE + 9);
+  }
 
   const ordered = [...players].sort((a, b) => Number(a.id === selfId) - Number(b.id === selfId));
 

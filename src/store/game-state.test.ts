@@ -10,7 +10,7 @@ const connectedState = (): GameState => ({
   selfId: 'a',
   players: { a: { ...ana }, b: { ...bia } },
   error: null,
-  world: { width: 2, height: 1, tiles: ['floor', 'wall'] },
+  world: { width: 2, height: 1, tiles: ['floor', 'wall'], zones: [] },
 });
 
 describe('applyServerMessage', () => {
@@ -27,7 +27,7 @@ describe('applyServerMessage', () => {
         type: 'welcome',
         selfId: 'a',
         players: [ana, bia],
-        world: { width: 2, height: 1, tiles: ['floor', 'wall'] },
+        world: { width: 2, height: 1, tiles: ['floor', 'wall'], zones: [] },
       }),
     ).toEqual(connectedState());
   });
@@ -85,7 +85,7 @@ describe('applyServerMessage', () => {
         type: 'welcome',
         selfId: 'b',
         players: [bia],
-        world: { width: 2, height: 1, tiles: ['floor', 'wall'] },
+        world: { width: 2, height: 1, tiles: ['floor', 'wall'], zones: [] },
       },
       { type: 'join', player: { ...ana, id: 'c' } },
       { type: 'move', id: 'a', x: 9, y: 9, facing: 'up' },
