@@ -1,6 +1,6 @@
-import type { Tile } from '@/protocol';
+import type { Tile, ZoneKind } from '@/protocol';
 
-export type ZoneKind = 'office' | 'room' | 'desk';
+export type { ZoneKind };
 
 export type Zone = {
   id: string;
