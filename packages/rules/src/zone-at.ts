@@ -1,3 +1,4 @@
+// Anything with a position and a size. ZoneInfo (web) and Zone (server) both fit.
 export interface Rect {
   x: number;
   y: number;

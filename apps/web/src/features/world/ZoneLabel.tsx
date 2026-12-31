@@ -1,11 +1,11 @@
 import { useGameStore } from '@/store/game-store';
-import { zoneAt } from './zone-at';
+import { zoneAt } from '@cafofo/rules';
 
 export function ZoneLabel() {
   const zoneName = useGameStore((state) => {
     const me = state.selfId ? state.players[state.selfId] : undefined;
     if (!me || !state.world) return null;
-    return zoneAt(state.world, me.x, me.y)?.name ?? null;
+    return zoneAt(state.world.zones, me.x, me.y)?.name ?? null;
   });
 
   return (
