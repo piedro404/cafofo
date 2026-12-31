@@ -22,11 +22,12 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@cafofo/protocol": "*",
+    "@cafofo/rules": "^0.1.0",
     "@fontsource/press-start-2p": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zustand": "^5.1.1",
-    "@cafofo/protocol": "*"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
